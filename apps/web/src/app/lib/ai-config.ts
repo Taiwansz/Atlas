@@ -1,4 +1,4 @@
-const DEFAULT_NVIDIA_MODEL = 'deepseek-ai/deepseek-v4-flash';
+const DEFAULT_NVIDIA_MODEL = 'meta/llama-3.3-70b-instruct';
 
 export interface IAiConfig {
   apiKey: string;

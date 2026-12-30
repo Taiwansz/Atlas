@@ -32,7 +32,7 @@ describe('getAiConfig', () => {
 
     expect(getAiConfig()).toEqual({
       apiKey: 'test-key',
-      model: 'deepseek-ai/deepseek-v4-flash',
+      model: 'meta/llama-3.3-70b-instruct',
     });
   });
 

@@ -11,8 +11,9 @@
 | **`packages/ai`** | Concluído (testado) | Providers HTTP reais via `fetch` + timeout (`OpenAICompatibleProvider`, `GeminiProvider`, `AnthropicProvider`); `MockAIProvider` apenas quando explícito. |
 | **`packages/mcp` + `twn mcp`** | Concluído (testado) | Transporte real JSON-RPC 2.0 `stdio` com 6 tools Zod-validadas (`read_blueprint`, `validate_blueprint`, `audit_drift`, `record_decision`, `record_memory`, `query_memory`). Zero emojis na CLI. |
 | **`packages/memory` & `engines/research`** | Concluído (testado) | `query()`/`getSummary()` resilientes a JSON inválido; `discoverBlueprint()` parseia JSON da IA com fallback determinístico explícito. |
-| **`apps/web` (Dual-Surface Control Plane)** | Concluído (build + Playwright) | Redesign completo Obsidian `#0D0D0C` + Alabaster Paper `#F5F3EE`, `AtlasIsometricRig` SVG, `TopologyGraph`, `EngineeringScoreDial`, `/dashboard` (Auditoria AST, Blueprint Studio YAML, Discovery Socrático, ADRs reais) e `/device` com Device Flow persistido em disco. |
-| **Pendente Fase 2 (Cloud / Escala)** | Não implementado | Auth multi-tenant Supabase/Keycloak, PostgreSQL/pgvector, Neo4j, Qdrant, LangGraph (18 agentes), upgrade `next@14.2.3` (aviso de segurança) e testes unitários em `apps/twn-cli` (achado real `QUALITY-NO-TESTS`). |
+| **`apps/web` (Dual-Surface Control Plane)** | Concluído (build + Playwright) | Redesign completo Obsidian `#0D0D0C` + Alabaster Paper `#F5F3EE`, `AtlasIsometricRig` SVG, `TopologyGraph`, `EngineeringScoreDial`, `/dashboard` (Auditoria AST, Blueprint Studio YAML, Discovery Socrático, ADRs reais) e `/device` com Device Flow persistido em disco. Next.js atualizado para `14.2.35` (patch de segurança aplicado) e modelo padrão atualizado para `meta/llama-3.3-70b-instruct`. |
+| **Testes `apps/twn-cli`** | Concluído (testado) | `cli.spec.ts` cobrindo `init` (cursor/claude), `validate`, `status`, `audit --json` e `mcp --list` (zero emojis), zerando o achado AST `QUALITY-NO-TESTS`. |
+| **Pendente Fase 2 (Cloud / Escala)** | Não implementado | Auth multi-tenant Supabase/Keycloak, PostgreSQL/pgvector, Neo4j, Qdrant e LangGraph (18 agentes). |
 
 ---
 
