@@ -12,7 +12,7 @@ const program = new Command();
 
 program
   .name('twn')
-  .description('Atlas Engineering Operating System CLI — Governance, Blueprint & Drift Management')
+  .description('Atlas Engineering Operating System CLI - Governance, Blueprint & Drift Management')
   .version('0.1.0');
 
 program
@@ -35,7 +35,7 @@ program
   .option('-d, --domain <domain>', 'Domain or industry sector (e.g. developer-tools, fintech)')
   .option('-a, --agent <agent>', 'Install agent skill adapter (cursor, claude, codex)')
   .option('-p, --project-path <path>', 'Override target working directory')
-  .action((projectName, options) => {
+  .action((projectName: string | undefined, options: { domain?: string; agent?: string; projectPath?: string }) => {
     handleInit(projectName, options);
   });
 
@@ -45,7 +45,7 @@ program
   .option('-f, --feature <feature>', 'Feature intent or story description')
   .option('-d, --domain <domain>', 'Domain or industry sector')
   .option('-p, --project-path <path>', 'Override target working directory')
-  .action(async (options) => {
+  .action(async (options: { feature?: string; domain?: string; projectPath?: string }) => {
     await handleDiscover(options);
   });
 
@@ -54,24 +54,25 @@ program
   .description('Validate the workspace .atlas/blueprint.yaml against schema and check drift')
   .option('--drift-check', 'Run AST physical path drift check against declared components')
   .option('-p, --project-path <path>', 'Override target working directory')
-  .action((options) => {
+  .action((options: { driftCheck?: boolean; projectPath?: string }) => {
     handleValidate(options);
   });
 
 program
   .command('audit')
-  .description('Run complete Engineering Score audit and drift report')
+  .description('Run complete RFC-004 Engineering Score audit and drift report')
   .option('--json', 'Output report in raw JSON format')
   .option('-p, --project-path <path>', 'Override target working directory')
-  .action((options) => {
+  .action((options: { json?: boolean; projectPath?: string }) => {
     handleAudit(options);
   });
 
 program
   .command('mcp')
-  .description('Start or inspect Model Context Protocol (MCP) server bindings')
+  .description('Start Model Context Protocol (MCP) JSON-RPC 2.0 stdio server or list tools')
+  .option('--list', 'List registered MCP tools and exit')
   .option('-p, --project-path <path>', 'Override target working directory')
-  .action(async (options) => {
+  .action(async (options: { list?: boolean; projectPath?: string }) => {
     await handleMCP(options);
   });
 
@@ -79,9 +80,8 @@ program
   .command('status')
   .description('Display Atlas workspace status and component health')
   .option('-p, --project-path <path>', 'Override target working directory')
-  .action((options) => {
+  .action((options: { projectPath?: string }) => {
     handleStatus(options.projectPath);
   });
 
 program.parse(process.argv);
-

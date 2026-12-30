@@ -1,5 +1,5 @@
-import { AIProviderFactory, type IAIProvider } from '@atlas/ai';
-import type { AtlasBlueprint } from '@atlas/blueprint';
+import { AIProviderFactory, type IAIProvider } from '@matheustwn/atlas-ai';
+import type { AtlasBlueprint } from '@matheustwn/atlas-blueprint';
 
 export interface AgentTaskRequest {
   taskId: string;

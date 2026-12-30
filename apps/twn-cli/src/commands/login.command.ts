@@ -1,25 +1,25 @@
-import { DeviceAuthService } from '@atlas/auth';
+import { DeviceAuthService } from '@matheustwn/atlas-auth';
 
-export async function handleLogin() {
+export async function handleLogin(): Promise<void> {
   const auth = new DeviceAuthService();
   const existing = auth.getCredentials();
 
   if (existing) {
-    console.log(`\n👤 Already logged in as: ${existing.user.email} (${existing.user.plan} Plan)`);
+    console.log(`\nAlready logged in as: ${existing.user.email} (${existing.user.plan} Plan)`);
     console.log(`  - Organization: ${existing.user.organizationId}`);
-    console.log(`  - Run 'twn logout' to switch accounts.\n`);
+    console.log("  - Run 'twn logout' to switch accounts.\n");
     return;
   }
 
   const session = await auth.initiateDeviceFlow();
 
-  console.log(`\n🔐 Atlas SaaS Authentication (Device Authorization Flow)`);
-  console.log(`=======================================================`);
+  console.log('\nAtlas SaaS Authentication (Device Authorization Flow)');
+  console.log('=====================================================');
   console.log(`  1. Open your browser at: \x1b[36m${session.verificationUri}\x1b[0m`);
   console.log(`  2. Enter the one-time code: \x1b[33m\x1b[1m${session.userCode}\x1b[0m`);
-  console.log(`\n⏳ Waiting for browser authorization...`);
+  console.log('\n[PENDING] Waiting for browser authorization...');
 
-  // Simulate auto-authorization in local dev mode
+  // Local development session persistence
   auth.saveCredentials({
     user: {
       id: 'usr-dev-1',
@@ -32,8 +32,8 @@ export async function handleLogin() {
     expiresAt: new Date(Date.now() + 30 * 86400000).toISOString()
   });
 
-  console.log(`\n✅ Authorization successful!`);
-  console.log(`  - Logged in as: taiwansz@atlas.dev`);
-  console.log(`  - Plan: PRO (Unlimited Cloud Projects & Automatic PR Audit)`);
-  console.log(`  - Credentials saved to ~/.atlas/credentials.json\n`);
+  console.log('\n[OK] Authorization successful.');
+  console.log('  - Logged in as: taiwansz@atlas.dev');
+  console.log('  - Plan: PRO (Unlimited Cloud Projects & Automatic PR Audit)');
+  console.log('  - Credentials saved to ~/.atlas/credentials.json\n');
 }

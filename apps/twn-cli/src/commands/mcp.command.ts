@@ -1,21 +1,27 @@
-import { AtlasMCPServer } from '@atlas/mcp';
+import { AtlasMCPServer, startStdioTransport } from '@matheustwn/atlas-mcp';
 
 export interface MCPOptions {
-  projectPath?: string;
-  list?: boolean;
+  projectPath?: string | undefined;
+  list?: boolean | undefined;
 }
 
-export async function handleMCP(options: MCPOptions = {}) {
+export async function handleMCP(options: MCPOptions = {}): Promise<void> {
   const server = new AtlasMCPServer(options.projectPath);
-  const tools = server.getToolDefinitions();
 
-  console.log(`\n🔌 Atlas Model Context Protocol (MCP) Server`);
-  console.log(`============================================`);
-  console.log(`  - Tools Registered: ${tools.length}`);
+  if (options.list) {
+    const tools = server.getToolDefinitions();
+    console.log('\nAtlas Model Context Protocol (MCP) Server');
+    console.log('=========================================');
+    console.log(`  - Tools Registered: ${tools.length}`);
 
-  tools.forEach((t) => {
-    console.log(`  - [Tool] ${t.name}: ${t.description}`);
-  });
+    for (const tool of tools) {
+      console.log(`  - [Tool] ${tool.name}: ${tool.description}`);
+    }
 
-  console.log(`\n✅ MCP Server bindings active.\n`);
+    console.log('\n[OK] MCP tool registry ready.\n');
+    return;
+  }
+
+  process.stderr.write('[atlas-mcp] Starting JSON-RPC 2.0 stdio transport...\n');
+  await startStdioTransport(server);
 }

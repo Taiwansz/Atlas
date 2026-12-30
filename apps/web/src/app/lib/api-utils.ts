@@ -26,6 +26,22 @@ export async function readJson(request: Request | Response): Promise<unknown> {
   }
 }
 
+export async function safeReadRequestJson(
+  request: Request,
+): Promise<{ ok: true; data: unknown } | { ok: false; error: string }> {
+  const body = await request.text();
+
+  if (body.trim().length === 0) {
+    return { ok: false, error: 'Request body must not be empty' };
+  }
+
+  try {
+    return { ok: true, data: JSON.parse(body) as unknown };
+  } catch {
+    return { ok: false, error: 'Request body is not valid JSON' };
+  }
+}
+
 export function getProviderError(data: unknown, fallback: string): string {
   if (!isRecord(data)) {
     return fallback;

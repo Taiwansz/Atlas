@@ -1,53 +1,57 @@
 import { NextResponse } from 'next/server';
-import fs from 'fs';
-import path from 'path';
-import { getErrorMessage } from '../../lib/api-utils';
+import { z } from 'zod';
+import { getErrorMessage, safeReadRequestJson } from '../../lib/api-utils';
+import { auditCodeSnippet, auditWorkspace } from '../../lib/ast-auditor';
 
-const getFilePath = () => {
-  return path.resolve(process.cwd(), '../../packages/core/src/db/raw-query.ts');
-};
+export const runtime = 'nodejs';
+export const dynamic = 'force-dynamic';
+
+const AuditPostBodySchema = z.object({
+  code: z.string().optional(),
+  contractCode: z.string().optional(),
+  blueprintYaml: z.string().optional(),
+});
 
 export function GET() {
   try {
-    const filePath = getFilePath();
-    
-    // Ensure parent directories exist
-    const parentDir = path.dirname(filePath);
-    if (!fs.existsSync(parentDir)) {
-      fs.mkdirSync(parentDir, { recursive: true });
-    }
-
-    // If file doesn't exist, seed it with the drifted code initial state
-    if (!fs.existsSync(filePath)) {
-      const initialDriftedCode = `import { pg } from '../lib/db';\n\n// Warning: Raw Database connection bypasses the repository pattern\nexport function executeRawQuery(sql: string) {\n  return pg.query(sql); // Unsanctioned bypass!\n}\n`;
-      fs.writeFileSync(filePath, initialDriftedCode, 'utf8');
-    }
-
-    const fileContent = fs.readFileSync(filePath, 'utf8');
-    const isDrifted = fileContent.includes('pg.query');
-
-    return NextResponse.json({
-      filePath: 'packages/core/src/db/raw-query.ts',
-      driftStatus: isDrifted ? 'drift' : 'clean',
-      contractCode: `// IUserRepository - Core Contract Invariant\nexport interface IUserRepository {\n  findById(id: string): Promise<User | null>;\n  save(user: User): Promise<void>;\n}`,
-      physicalCode: fileContent,
-      driftResolved: `import { supabase } from '../lib/supabase';\n\nexport class UserRepository implements IUserRepository {\n  async findById(id: string): Promise<User | null> {\n    const { data, error } = await supabase.from('users').select('*').eq('id', id).single();\n    if (error || !data) return null;\n    return data as User;\n  }\n  async save(user: User): Promise<void> {\n    await supabase.from('users').upsert(user);\n  }\n}`
-    });
+    const report = auditWorkspace();
+    return NextResponse.json(report);
   } catch (error: unknown) {
     return NextResponse.json({ error: getErrorMessage(error) }, { status: 500 });
   }
 }
 
-export function POST() {
+export async function POST(request: Request) {
   try {
-    const filePath = getFilePath();
-    
-    // Overwrite the file with the resolved clean version
-    const cleanResolvedCode = `import { supabase } from '../lib/supabase';\n\nexport class UserRepository implements IUserRepository {\n  async findById(id: string): Promise<User | null> {\n    const { data, error } = await supabase.from('users').select('*').eq('id', id).single();\n    if (error || !data) return null;\n    return data as User;\n  }\n  async save(user: User): Promise<void> {\n    await supabase.from('users').upsert(user);\n  }\n}\n`;
-    
-    fs.writeFileSync(filePath, cleanResolvedCode, 'utf8');
-    
-    return NextResponse.json({ success: true, message: 'Drift resolved in physical file.' });
+    const jsonResult = await safeReadRequestJson(request);
+    if (!jsonResult.ok) {
+      return NextResponse.json({ error: jsonResult.error }, { status: 400 });
+    }
+
+    const parsed = AuditPostBodySchema.safeParse(jsonResult.data);
+    if (!parsed.success) {
+      return NextResponse.json(
+        {
+          error: 'Invalid audit request payload',
+          details: parsed.error.issues.map((issue) => ({
+            path: issue.path.join('.') || 'root',
+            message: issue.message,
+          })),
+        },
+        { status: 400 },
+      );
+    }
+
+    const { code, contractCode, blueprintYaml } = parsed.data;
+    if (code !== undefined) {
+      const snippetReport = auditCodeSnippet(code, contractCode);
+      return NextResponse.json(snippetReport);
+    }
+
+    const workspaceReport = auditWorkspace(
+      blueprintYaml !== undefined ? { blueprintYaml } : undefined,
+    );
+    return NextResponse.json(workspaceReport);
   } catch (error: unknown) {
     return NextResponse.json({ error: getErrorMessage(error) }, { status: 500 });
   }

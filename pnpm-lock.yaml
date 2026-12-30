@@ -138,25 +138,25 @@ importers:
 
   apps/twn-cli:
     dependencies:
-      '@atlas/ai':
+      '@matheustwn/atlas-ai':
         specifier: workspace:*
         version: link:../../packages/ai
-      '@atlas/audit':
+      '@matheustwn/atlas-audit':
         specifier: workspace:*
         version: link:../../engines/audit
-      '@atlas/auth':
+      '@matheustwn/atlas-auth':
         specifier: workspace:*
         version: link:../../packages/auth
-      '@atlas/blueprint':
+      '@matheustwn/atlas-blueprint':
         specifier: workspace:*
         version: link:../../packages/blueprint
-      '@atlas/core':
+      '@matheustwn/atlas-core':
         specifier: workspace:*
         version: link:../../packages/core
-      '@atlas/mcp':
+      '@matheustwn/atlas-mcp':
         specifier: workspace:*
         version: link:../../packages/mcp
-      '@atlas/research':
+      '@matheustwn/atlas-research':
         specifier: workspace:*
         version: link:../../engines/research
       commander:
@@ -181,6 +181,12 @@ importers:
       '@supabase/supabase-js':
         specifier: ^2.110.1
         version: 2.110.1
+      js-yaml:
+        specifier: ^4.1.0
+        version: 4.3.0
+      lucide-react:
+        specifier: ^0.460.0
+        version: 0.460.0(react@18.3.1)
       next:
         specifier: 14.2.3
         version: 14.2.3(@babel/core@7.29.7)(@opentelemetry/api@1.9.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(sass@1.101.0)
@@ -190,7 +196,16 @@ importers:
       react-dom:
         specifier: 18.3.1
         version: 18.3.1(react@18.3.1)
+      typescript:
+        specifier: ^5.4.0
+        version: 5.9.3
+      zod:
+        specifier: ^3.23.8
+        version: 3.25.76
     devDependencies:
+      '@types/js-yaml':
+        specifier: ^4.0.9
+        version: 4.0.9
       '@types/node':
         specifier: ^20.0.0
         version: 20.19.43
@@ -200,31 +215,31 @@ importers:
       '@types/react-dom':
         specifier: 18.3.0
         version: 18.3.0
-      typescript:
-        specifier: ^5.4.0
-        version: 5.9.3
 
   engines/audit:
     dependencies:
-      '@atlas/blueprint':
+      '@matheustwn/atlas-blueprint':
         specifier: workspace:*
         version: link:../../packages/blueprint
-      '@atlas/core':
+      '@matheustwn/atlas-core':
         specifier: workspace:*
         version: link:../../packages/core
+      typescript:
+        specifier: ^5.4.0
+        version: 5.9.3
       zod:
         specifier: ^3.23.8
         version: 3.25.76
 
   engines/research:
     dependencies:
-      '@atlas/ai':
+      '@matheustwn/atlas-ai':
         specifier: workspace:*
         version: link:../../packages/ai
-      '@atlas/blueprint':
+      '@matheustwn/atlas-blueprint':
         specifier: workspace:*
         version: link:../../packages/blueprint
-      '@atlas/core':
+      '@matheustwn/atlas-core':
         specifier: workspace:*
         version: link:../../packages/core
       zod:
@@ -233,13 +248,13 @@ importers:
 
   packages/agents:
     dependencies:
-      '@atlas/ai':
+      '@matheustwn/atlas-ai':
         specifier: workspace:*
         version: link:../ai
-      '@atlas/blueprint':
+      '@matheustwn/atlas-blueprint':
         specifier: workspace:*
         version: link:../blueprint
-      '@atlas/core':
+      '@matheustwn/atlas-core':
         specifier: workspace:*
         version: link:../core
       zod:
@@ -248,7 +263,7 @@ importers:
 
   packages/ai:
     dependencies:
-      '@atlas/core':
+      '@matheustwn/atlas-core':
         specifier: workspace:*
         version: link:../core
       zod:
@@ -257,7 +272,7 @@ importers:
 
   packages/auth:
     dependencies:
-      '@atlas/core':
+      '@matheustwn/atlas-core':
         specifier: workspace:*
         version: link:../core
       zod:
@@ -266,7 +281,7 @@ importers:
 
   packages/blueprint:
     dependencies:
-      '@atlas/core':
+      '@matheustwn/atlas-core':
         specifier: workspace:*
         version: link:../core
       js-yaml:
@@ -300,22 +315,25 @@ importers:
 
   packages/mcp:
     dependencies:
-      '@atlas/audit':
+      '@matheustwn/atlas-audit':
         specifier: workspace:*
         version: link:../../engines/audit
-      '@atlas/blueprint':
+      '@matheustwn/atlas-blueprint':
         specifier: workspace:*
         version: link:../blueprint
-      '@atlas/core':
+      '@matheustwn/atlas-core':
         specifier: workspace:*
         version: link:../core
+      '@matheustwn/atlas-memory':
+        specifier: workspace:*
+        version: link:../memory
       zod:
         specifier: ^3.23.8
         version: 3.25.76
 
   packages/memory:
     dependencies:
-      '@atlas/core':
+      '@matheustwn/atlas-core':
         specifier: workspace:*
         version: link:../core
       zod:
@@ -4279,6 +4297,7 @@ packages:
   image-size@0.5.5:
     resolution: {integrity: sha512-6TDAlDPZxUFCv+fuOkIoXT/V/f3Qbq8e37p+YOiYrUv3v9cc3/6x78VdfPgFVaB9dZYeLUfKgHRebpkm/oP2VQ==}
     engines: {node: '>=0.10.0'}
+    deprecated: Please migrate to image-size@2.x
     hasBin: true
 
   immutable@5.1.9:
@@ -4963,6 +4982,11 @@ packages:
 
   lru-cache@5.1.1:
     resolution: {integrity: sha512-KpNARQA3Iwv+jTA0utUVVbrh+Jlrr1Fv0e56GGzAFOXN7dk/FviaDW8LHmK52DlcH4WP2n6gI8vN1aesBFgo9w==}
+
+  lucide-react@0.460.0:
+    resolution: {integrity: sha512-BVtq/DykVeIvRTJvRAgCsOwaGL8Un3Bxh8MbDxMhEWlZay3T4IpEKDEpwt5KZ0KJMHzgm6jrltxlT5eXOWXDHg==}
+    peerDependencies:
+      react: ^16.5.1 || ^17.0.0 || ^18.0.0 || ^19.0.0-rc
 
   luxon@3.7.2:
     resolution: {integrity: sha512-vtEhXh/gNjI9Yg1u4jX/0YVPMvxzHuGgCm6tC5kZyb08yjGWGnqAjGJvcXbqQR2P3MyMEFnRbpcdFS6PBcLqew==}
@@ -13222,6 +13246,10 @@ snapshots:
   lru-cache@5.1.1:
     dependencies:
       yallist: 3.1.1
+
+  lucide-react@0.460.0(react@18.3.1):
+    dependencies:
+      react: 18.3.1
 
   luxon@3.7.2: {}
 

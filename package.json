@@ -2,7 +2,7 @@
     "name":  "atlas",
     "version":  "0.1.0",
     "private":  true,
-    "description":  "Atlas Engineering Operating System â€” Transform ideas into world-class software",
+    "description":  "Atlas Engineering Operating System — Transform ideas into world-class software",
     "license":  "Apache-2.0",
     "engines":  {
                     "node":  "\u003e=20.0.0",

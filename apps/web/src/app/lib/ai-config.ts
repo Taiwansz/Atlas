@@ -18,3 +18,25 @@ export function getAiConfig(): IAiConfig {
     model: configuredModel && configuredModel.length > 0 ? configuredModel : DEFAULT_NVIDIA_MODEL,
   };
 }
+
+export function getOptionalAiConfig(): IAiConfig | null {
+  const nvidiaKey = process.env.NVIDIA_API_KEY?.trim();
+  const atlasKey = process.env.ATLAS_AI_API_KEY?.trim();
+  const apiKey =
+    nvidiaKey && nvidiaKey.length > 0
+      ? nvidiaKey
+      : atlasKey && atlasKey.length > 0
+        ? atlasKey
+        : undefined;
+
+  if (!apiKey) {
+    return null;
+  }
+
+  const configuredModel = process.env.ATLAS_AI_MODEL?.trim();
+
+  return {
+    apiKey,
+    model: configuredModel && configuredModel.length > 0 ? configuredModel : DEFAULT_NVIDIA_MODEL,
+  };
+}

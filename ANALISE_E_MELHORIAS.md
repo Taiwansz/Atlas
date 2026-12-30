@@ -1,5 +1,21 @@
 # Atlas Engineering OS — Análise Completa e Plano de Melhorias
 
+> **Atualização v2.0 (2026-12-30):** A tabela abaixo registra o estado **real e verificado por testes** após o overhaul estrutural (o trecho histórico mais abaixo continha estimativas otimistas de `100%` que não refletiam mocks existentes antes da v2.0).
+
+## Estado Real Verificado — v2.0 (2026-12-30)
+
+| Frente | Status Real | Evidência / Detalhe |
+|---|---|---|
+| **Higiene & Segurança P0** | Concluído | PAT removido do remote `origin`; `apps/virginia-browser` e `hackathon_iastech_solution.html` retirados sem perda; imports `@atlas/*` alinhados para `@matheustwn/atlas-*`. |
+| **`engines/audit` (AST)** | Concluído (testado) | Scanner regex substituído por TypeScript Compiler API (`import`, `export ... from`, `require`, `import()`), complexidade ciclomática, detecção de ciclos, raw-SQL, secrets redigidos e módulos sem testes. RFC-004 `0-1000`. |
+| **`packages/ai`** | Concluído (testado) | Providers HTTP reais via `fetch` + timeout (`OpenAICompatibleProvider`, `GeminiProvider`, `AnthropicProvider`); `MockAIProvider` apenas quando explícito. |
+| **`packages/mcp` + `twn mcp`** | Concluído (testado) | Transporte real JSON-RPC 2.0 `stdio` com 6 tools Zod-validadas (`read_blueprint`, `validate_blueprint`, `audit_drift`, `record_decision`, `record_memory`, `query_memory`). Zero emojis na CLI. |
+| **`packages/memory` & `engines/research`** | Concluído (testado) | `query()`/`getSummary()` resilientes a JSON inválido; `discoverBlueprint()` parseia JSON da IA com fallback determinístico explícito. |
+| **`apps/web` (Dual-Surface Control Plane)** | Concluído (build + Playwright) | Redesign completo Obsidian `#0D0D0C` + Alabaster Paper `#F5F3EE`, `AtlasIsometricRig` SVG, `TopologyGraph`, `EngineeringScoreDial`, `/dashboard` (Auditoria AST, Blueprint Studio YAML, Discovery Socrático, ADRs reais) e `/device` com Device Flow persistido em disco. |
+| **Pendente Fase 2 (Cloud / Escala)** | Não implementado | Auth multi-tenant Supabase/Keycloak, PostgreSQL/pgvector, Neo4j, Qdrant, LangGraph (18 agentes), upgrade `next@14.2.3` (aviso de segurança) e testes unitários em `apps/twn-cli` (achado real `QUALITY-NO-TESTS`). |
+
+---
+
 > **Documento gerado em:** 2026-07-13  
 > **Versão do projeto analisada:** 0.1.0-alpha  
 > **Status do projeto:** Em Desenvolvimento Ativo — Fase Foundation completa, Fase Implementation em andamento
